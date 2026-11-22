@@ -39,15 +39,15 @@ summarize
     - 依頼で指定されていない入力(Git履歴やほかのファイル)は読みません。
     - 段階の指定がなければ標準版にします。短縮版は、報告する事象が1つの場合だけ使います。
 2. 入力を読みます。
-    - 記録がある場合は[`references/inputs/work-record.md`](references/inputs/work-record.md)に従います。
-    - チケット・課題があれば[`references/inputs/tickets.md`](references/inputs/tickets.md)に従います。
-    - 記録がない場合は[`references/inputs/chat-git.md`](references/inputs/chat-git.md)に従います。
+    - 記録がある場合は[`references/inputs/work-record.md`](references/inputs/work-record.md)を開いて読み込み、従います。
+    - チケット・課題があれば[`references/inputs/tickets.md`](references/inputs/tickets.md)を開いて読み込み、従います。
+    - 記録がない場合は[`references/inputs/chat-git.md`](references/inputs/chat-git.md)を開いて読み込み、従います。
 3. 事実を突き合わせます。
     - Git履歴を入力にした場合だけ、記録の実施内容と変更を比べ、記録にない変更は「計画外」として分けます。
     - 拾えなかった項目は「記録なし」と書き、推測で補いません。
     - 入力にない数値や状態を確かめるために、別のファイルやコマンドを使いません。
 4. 流れを組み立てます。
-    - 目的、現在地、決定、課題、次の作業の順に並べます。
+    - 目的、現在地、決定、課題、確認してほしいこと、次の作業の順に並べます。
     - 現在地と次の作業は、作業番号やチケットIDを使いません。終えた内容と次にする内容を書きます。
     - 次の作業は、未完了のタスクや未対応のチケットから拾い、拾えない場合は「未定」と書きます。
 5. 出力の型に当てはめます。
@@ -70,3 +70,4 @@ summarize
 - 現在地と次の作業が、作業番号やチケットIDに頼らず、内容で書かれています。
 - 見出しが[`assets/progress-report.md`](assets/progress-report.md)と一致しています。
 - 次の作業が、未完了のタスク、未対応のチケット、「未定」のいずれかで示されています。
+- 確認してほしいことの相手と期限は、記録にあるものだけを書き、記録にない場合は「記録なし」と書いています。
