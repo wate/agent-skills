@@ -11,7 +11,7 @@ explanation: |md
     # ヘッダー
     - リスト1
     - リスト2
-    
+
     通常のMarkdown記法が使えます
 |
 ```
@@ -39,7 +39,7 @@ explanation.shape: rectangle
 code: |go
     awsSession := From(c.Request.Context())
     client := s3.New(awsSession)
-    
+
     ctx, cancelFn := context.WithTimeout(c.Request.Context(), AWS_TIMEOUT)
     defer cancelFn()
 |
@@ -51,13 +51,13 @@ code: |go
 
 ### 便利なエイリアス
 
-- `md` → `markdown`
-- `tex` → `latex`
-- `js` → `javascript`
-- `go` → `golang`
-- `py` → `python`
-- `rb` → `ruby`
-- `ts` → `typescript`
+- `md` -> `markdown`
+- `tex` -> `latex`
+- `js` -> `javascript`
+- `go` -> `golang`
+- `py` -> `python`
+- `rb` -> `ruby`
+- `ts` -> `typescript`
 
 LaTeX数式
 -------------------------
@@ -138,9 +138,9 @@ title: A winning strategy {
 パイプ記号`|`を使う言語の場合、区切り文字を変更できます。
 
 ```d2
-# 通常
+# 通常(中身に|を含まない場合)
 my_code: |ts
-    declare function getSmallPet(): Fish | Bird;
+    declare function getSmallPet(): Fish;
 |
 
 # パイプ2個

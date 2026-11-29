@@ -15,9 +15,13 @@
  * 既存ファイルへはコメントを保持したまま挿入するため、文字列とコメントを考慮した
  * 位置探索で挿入位置を求めます。シェルコマンドを実行しないため、zxではなくNode.js標準モジュールで実装しています。
  *
+ * `--check`を指定すると書き込まずに登録状態だけを確認し、終了コードで返します。
+ * 0=登録済み、2=未登録、1=エラー
+ *
  * 使用例(プロジェクトルートで実行。スキルを`.agents/skills/feedback/`へ置いた場合):
  *   node .agents/skills/feedback/scripts/opencode/setup-instructions.mjs
  *   node .agents/skills/feedback/scripts/opencode/setup-instructions.mjs --root /path/to/project
+ *   node .agents/skills/feedback/scripts/opencode/setup-instructions.mjs --check
  */
 
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -43,6 +47,10 @@ const INITIAL_CONFIG_CONTENT = `{
 }
 `;
 
+/** --check の終了コード */
+const EXIT_REGISTERED = 0;
+const EXIT_NOT_REGISTERED = 2;
+
 /**
  * ヘルプテキストを表示します。
  *
@@ -57,6 +65,7 @@ opencode用 instructions設定セットアップスクリプト
 
 オプション:
   --root <ディレクトリ>  プロジェクトルート(デフォルト: カレントディレクトリ)
+  --check                書き込まずに登録状態だけを確認し、終了コードで返す
   --help, -h             このヘルプを表示
 
 動作:
@@ -64,6 +73,11 @@ opencode用 instructions設定セットアップスクリプト
   ${CONFIG_FILENAMES.join(' / ')}が存在する場合、instructions配列へ追記します(登録済みなら変更なし)。
   ルート直下になく .opencode/ 配下にのみ存在する場合は、そのファイルへ追記します。
   既存ファイルへ追記する際は、コメントを保持したまま挿入します。
+
+--check の終了コード:
+  ${EXIT_REGISTERED}  登録済み
+  ${EXIT_NOT_REGISTERED}  未登録(設定ファイルがない、またはinstructionsに未登録)
+  1  エラー
 `);
 }
 
@@ -333,13 +347,37 @@ function updateConfig(configPath) {
 }
 
 /**
+ * 書き込まずに、索引ファイルの登録状態だけを確認します。
+ *
+ * @param {string} configPath 設定ファイルのパス
+ * @param {string} relativeConfigPath 利用者へ示す設定ファイルの相対パス
+ * @returns {number} 終了コード(登録済みなら0、未登録なら2)
+ * @throws {Error} 設定の解析に失敗した場合
+ */
+function checkConfig(configPath, relativeConfigPath) {
+  const config = parseJsoncObject(tokenizeJsonc(readFileSync(configPath, 'utf8')), configPath);
+
+  if (config.instructions !== undefined && !Array.isArray(config.instructions)) {
+    throw new Error(`${configPath} の instructions が配列ではありません。手動で修正してください。`);
+  }
+  if (config.instructions?.includes(INSTRUCTION_PATH)) {
+    console.log(`登録済み: ${INSTRUCTION_PATH} は instructions に登録されています。`);
+    return EXIT_REGISTERED;
+  }
+
+  console.log(`未登録: ${relativeConfigPath} の instructions に ${INSTRUCTION_PATH} がありません。`);
+  return EXIT_NOT_REGISTERED;
+}
+
+/**
  * セットアップの本体処理を実行します。
  *
  * @param {string} projectRoot プロジェクトルートの絶対パス
- * @returns {void}
+ * @param {boolean} checkOnly trueの場合は書き込まずに登録状態だけを確認する
+ * @returns {number} 終了コード
  * @throws {Error} 設定の読み込みや更新に失敗した場合
  */
-function main(projectRoot) {
+function main(projectRoot, checkOnly) {
   if (!existsSync(projectRoot) || !statSync(projectRoot).isDirectory()) {
     throw new Error(`プロジェクトルートが存在しません: ${projectRoot}`);
   }
@@ -350,17 +388,25 @@ function main(projectRoot) {
 
   const configPath = resolveConfigPath(projectRoot);
   if (!existsSync(configPath)) {
+    if (checkOnly) {
+      console.log(`未登録: ${DEFAULT_CONFIG_FILENAME} が存在しません。`);
+      return EXIT_NOT_REGISTERED;
+    }
     writeFileSync(configPath, INITIAL_CONFIG_CONTENT, 'utf8');
     console.log(`作成: ${configPath}`);
     console.log(`instructions へ ${INSTRUCTION_PATH} を登録しました。`);
-    return;
+    return EXIT_REGISTERED;
   }
 
   const relativeConfigPath = path.relative(projectRoot, configPath);
   if (relativeConfigPath !== DEFAULT_CONFIG_FILENAME) {
     console.log(`注意: ${DEFAULT_CONFIG_FILENAME} がないため ${relativeConfigPath} を更新します。`);
   }
+  if (checkOnly) {
+    return checkConfig(configPath, relativeConfigPath);
+  }
   updateConfig(configPath);
+  return EXIT_REGISTERED;
 }
 
 const args = process.argv.slice(2);
@@ -370,7 +416,7 @@ if (args.includes('--help') || args.includes('-h')) {
 }
 
 try {
-  main(resolveProjectRoot(args));
+  process.exitCode = main(resolveProjectRoot(args), args.includes('--check'));
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
   console.error(`エラー: ${message}`);

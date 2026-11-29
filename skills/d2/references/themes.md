@@ -11,6 +11,26 @@ d2 -t 101 input.d2
 d2 --theme 101 input.d2
 ```
 
+v0.10.0から、番号の代わりにテーマの名前でも指定できます。
+名前は`d2 themes`の表示名(`Cool Classics`)でも、小文字とハイフンの形(`cool-classics`)でも通ります。
+ない名前を指定すると、描画がエラーで止まります。
+
+```bash
+d2 --theme "Cool Classics" input.d2
+d2 --theme cool-classics input.d2
+d2 --dark-theme dark-mauve input.d2
+```
+
+図の中で指定する場合も、名前を書けます。
+
+```d2
+vars: {
+    d2-config: {
+        theme-id: Terminal
+    }
+}
+```
+
 ### 環境変数
 
 ```bash
@@ -22,6 +42,8 @@ D2_THEME=101 d2 input.d2
 ```bash
 d2 themes
 ```
+
+一覧の名前(例: `Neutral Grey`、`Dark Mauve`)は、そのまま`--theme`や`theme-id`に使えます。
 
 ダークテーマ
 -------------------------
