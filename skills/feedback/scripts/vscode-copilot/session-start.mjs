@@ -51,15 +51,15 @@ function neutral(systemMessage = '') {
 /**
  * index.mdの内容を追加コンテキストとして注入します。
  *
+ * 追加コンテキストはトップレベルの`additionalContext`で返します。
+ * `hookSpecificOutput`の入れ子では、実行環境が出力を取り込みません。
+ *
  * @param {string} content index.mdの内容
  * @returns {void}
  */
 function injectMemoryContext(content) {
   printJson({
-    hookSpecificOutput: {
-      hookEventName: 'SessionStart',
-      additionalContext: content,
-    },
+    additionalContext: content,
   });
 }
 
