@@ -6,56 +6,89 @@ SQLテーブル図
 
 ```d2
 my_table: {
-    shape: sql_table
-    
-    id: int {constraint: primary_key}
+    shape: sql-table
+
+    id: int {constraint: primary-key}
     name: varchar(255)
     created_at: timestamp
 }
 ```
 
-各キーがテーブルの行(フィールド)を定義します
+各キーがテーブルの行(フィールド)を定義します。
 
 - キー名: フィールド名
 - 値: データ型
 - `constraint`: SQL制約
+
+`sql-table`はv0.10.1で推奨になった名前です。
+旧`sql_table`も受け付けますが非推奨の警告が出るため、D2 1.0より前に入れ替えます。
 
 制約の記法
 -------------------------
 
 ### 短縮表記
 
-以下は自動的に短縮されます
+以下は自動的に短縮されます。
 
 | 完全記法    | 短縮記法 |
 | ----------- | -------- |
-| primary_key | PK       |
-| foreign_key | FK       |
+| primary-key | PK       |
+| foreign-key | FK       |
 | unique      | UNQ      |
+
+`primary_key`と`foreign_key`のアンダースコア表記も受け付けますが、非推奨の警告が出ます。
+新しく書くときはハイフン表記を使います。
 
 ### 制約の指定
 
 ```d2
 my_table: {
-    shape: sql_table
-    
-    id: int {constraint: primary_key}
+    shape: sql-table
+
+    id: int {constraint: primary-key}
     email: varchar {constraint: unique}
-    user_id: int {constraint: foreign_key}
+    user_id: int {constraint: foreign-key}
 }
 ```
 
 ### 複数制約
 
 ```d2
-x: int {
-    constraint: [primary_key; unique]
+my_table: {
+    shape: sql-table
+
+    id: int {
+        constraint: [primary-key; unique]
+    }
 }
 ```
 
 ### 認識されない制約
 
 認識されない制約は短縮されずにそのまま表示されます。
+
+複合主キー
+-------------------------
+
+`primary-key`に列名をセミコロン区切りで並べると、複数の列を主キーにできます。
+
+```d2
+order_items: {
+    shape: sql-table
+    primary-key: [tenant_id; order_id; line_no]
+
+    tenant_id: int
+    order_id: int
+    line_no: int
+    amount: int
+}
+```
+
+- 主キーの並びで隣接する列は、1つの`PK`ラベルを共有します
+- 離れた列や順序が前後する列は、番号付きの`PK`ラベルで表示されます
+- `primary-key: []`と書くと、継承した主キーを解除できます
+
+単一の主キーは列の`constraint`、複数の列にまたがる主キーは`primary-key`にそろえると読みやすくなります。
 
 外部キー接続
 -------------------------
@@ -64,14 +97,14 @@ x: int {
 
 ```d2
 objects: {
-    shape: sql_table
-    id: int {constraint: primary_key}
-    disk_id: int {constraint: foreign_key}
+    shape: sql-table
+    id: int {constraint: primary-key}
+    disk_id: int {constraint: foreign-key}
 }
 
 disks: {
-    shape: sql_table
-    id: int {constraint: primary_key}
+    shape: sql-table
+    id: int {constraint: primary-key}
 }
 
 objects.disk_id -> disks.id
@@ -85,21 +118,21 @@ objects.disk_id -> disks.id
 コンテナへのネスト
 -------------------------
 
-sql_tableは他のシェイプと同様にコンテナにネスト可能です。
+sql-tableは他のシェイプと同様にコンテナにネスト可能です。
 
 ```d2
 cloud: {
     disks: {
-        shape: sql_table
-        id: int {constraint: primary_key}
+        shape: sql-table
+        id: int {constraint: primary-key}
     }
-    
+
     blocks: {
-        shape: sql_table
-        id: int {constraint: primary_key}
-        disk: int {constraint: foreign_key}
+        shape: sql-table
+        id: int {constraint: primary-key}
+        disk: int {constraint: foreign-key}
     }
-    
+
     blocks.disk -> disks.id
 }
 ```
@@ -111,7 +144,7 @@ cloud: {
 
 ```d2
 my_table: {
-    shape: sql_table
+    shape: sql-table
     "label": string
     "style": text
 }
@@ -128,9 +161,9 @@ my_table: {
 
 ```d2
 my_table: {
-    shape: sql_table
-    id: int {constraint: primary_key}
-    
+    shape: sql-table
+    id: int {constraint: primary-key}
+
     style: {
         fill: "#3498db"        # ヘッダー背景
         stroke: "#e8f5e9"      # ボディ背景
@@ -142,7 +175,7 @@ my_table: {
 ベストプラクティス
 -------------------------
 
-- ER図作成にはsql_tableを使用
+- ER図作成にはsql-tableを使用
 - 制約は標準的な名称を使用(PK/FK/UNQ等)
 - 外部キーは明示的に行レベルで接続
 - TALA/ELKを使用すると行への正確な接続が可能

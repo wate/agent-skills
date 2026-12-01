@@ -21,15 +21,20 @@ d2 --theme cool-classics input.d2
 d2 --dark-theme dark-mauve input.d2
 ```
 
-図の中で指定する場合も、名前を書けます。
+図の中で指定する場合は、`vars.d2-config`の`theme`と`dark-theme`に書きます。
+番号と名前のどちらも指定できます。
 
 ```d2
 vars: {
     d2-config: {
-        theme-id: Terminal
+        theme: Terminal
+        dark-theme: dark-mauve
     }
 }
 ```
+
+`theme-id`と`dark-theme-id`は互換のため残っている旧キーです。
+D2 1.0で削除予定のため、新しく書くときは`theme`と`dark-theme`を使います。
 
 ### 環境変数
 
@@ -43,7 +48,7 @@ D2_THEME=101 d2 input.d2
 d2 themes
 ```
 
-一覧の名前(例: `Neutral Grey`、`Dark Mauve`)は、そのまま`--theme`や`theme-id`に使えます。
+一覧の名前(例: `Neutral Grey`、`Dark Mauve`)は、そのまま`--theme`や`theme`に使えます。
 
 ダークテーマ
 -------------------------
@@ -56,7 +61,7 @@ d2 themes
 d2 --dark-theme 200 input.d2
 ```
 
-または環境変数:
+環境変数でも指定できます。
 
 ```bash
 D2_DARK_THEME=200 d2 input.d2
@@ -72,7 +77,7 @@ D2_DARK_THEME=200 d2 input.d2
 
 ### Terminal(300番)
 
-特定のデフォルト設定が適用されます
+特定のデフォルト設定が適用されます。
 
 - ラベルをすべて大文字化
 - border-radius: 0
@@ -106,7 +111,7 @@ vars: {
 -------------------------
 
 - 通常のシェイプ
-- sql_tableやclass等の特殊シェイプ
+- sql-tableやclass等の特殊シェイプ
 - シーケンス図
 - グリッド図
 

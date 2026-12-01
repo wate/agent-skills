@@ -71,7 +71,7 @@ style: {
 特殊なスタイル挙動
 -------------------------
 
-### sql_tableとclass
+### sql-tableとclass
 
 - `fill`: ヘッダーに適用
 - `stroke`: ボディに適用
@@ -103,6 +103,6 @@ x: {
 -------------------------
 
 - デフォルトの変更には[glob](https://d2lang.com/tour/globs/#changing-defaults)を使用
-- `font-size`でレイアウトが変わる場合があるため、早めに指定
+- レイアウトは`font-size`で変わるため、早めに指定します
 - `border-radius: 999`で完全な丸薬型を作成
-- sql_tableやclassでは、テーマがボディの色を制御
+- sql-tableやclassでは、テーマがボディの色を制御

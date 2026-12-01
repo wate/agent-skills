@@ -7,7 +7,7 @@ UMLクラス図
 ```d2
 MyClass: {
     shape: class
-    
+
     field: "[]string"
     method(a uint64): (x, y int)
     voidMethod()
@@ -37,17 +37,17 @@ MyClass: {
 ```d2
 Parser: {
     shape: class
-    
+
     # Public
     +reader: io.RuneReader
     readerPos: d2ast.Position
-    
+
     # Private
     -lookahead: "[]rune"
-    
+
     # Protected(#はコメントと区別するためエスケープ)
     \#lookaheadPos: d2ast.Position
-    
+
     # メソッド
     +peek(): (r rune, eof bool)
     rewind()
@@ -96,7 +96,7 @@ DebitCard: {
     shape: class
     +cardno
     +ownedBy
-    
+
     +access()
 }
 
@@ -104,7 +104,7 @@ Bank: {
     shape: class
     +code
     +address
-    
+
     +manages()
     +maintains()
 }
@@ -114,7 +114,7 @@ Customer: {
     +name
     +address
     +dob
-    
+
     +owns()
 }
 
@@ -135,7 +135,7 @@ Bank -> Account: manages
 
 ### fill/strokeの特殊な挙動
 
-sql_tableと同様の挙動:
+sql-tableと同様の挙動です。
 
 - `fill`: ヘッダーに適用
 - `stroke`: ボディに適用
@@ -145,7 +145,7 @@ sql_tableと同様の挙動:
 MyClass: {
     shape: class
     +field: string
-    
+
     style: {
         fill: "#3498db"        # ヘッダー背景
         stroke: "#e8f5e9"      # ボディ背景

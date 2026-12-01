@@ -5,10 +5,112 @@
 -------------------------
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 alice -> bob: メッセージ
 bob -> alice: 返信
+```
+
+`sequence-diagram`はv0.10.1で加わったv2の図形です。
+旧`sequence_diagram`はレイアウト互換のため残っていますが、非推奨の警告が出ます。
+D2 1.0より前に`sequence-diagram`へ移行します。
+
+v2の機能
+-------------------------
+
+### 参加者グループ
+
+`shape: actor-group`で参加者をまとめ、見出しを付けられます。
+
+```d2
+shape: sequence-diagram
+
+internal: {
+    shape: actor-group
+    label: 社内
+
+    alice: Alice
+    bob: Bob
+}
+
+alice -> bob: メッセージ
+```
+
+### メッセージグループ
+
+`shape: edge-group`でメッセージのまとまりに枠と見出しを付けます。
+旧版のグループは、この図形を付けないと枠として扱われません。
+
+```d2
+shape: sequence-diagram
+
+alice
+bob
+
+auth: {
+    shape: edge-group
+    label: 認証
+
+    alice -> bob: 要求
+    bob -> alice: 応答
+}
+```
+
+### 分岐フレーム
+
+`branched: true`で、条件分岐の枠を表せます。
+
+```d2
+shape: sequence-diagram
+
+alice
+bob
+
+check: {
+    shape: edge-group
+    branched: true
+
+    alice -> bob: 判定
+}
+```
+
+### 番号付きメッセージ
+
+`numbered: true`で、メッセージに順番を振ります。
+
+```d2
+shape: sequence-diagram
+numbered: true
+
+alice -> bob: 受付
+bob -> alice: 完了
+```
+
+### ヘッダーの繰り返し
+
+`mirrored: true`で、図の下部にも参加者のヘッダーを出します。
+長い図で、メッセージと参加者の対応を追いやすくします。
+
+```d2
+shape: sequence-diagram
+mirrored: true
+
+alice -> bob: メッセージ
+```
+
+### 時刻列の注記
+
+`shape: page`で、参加者の列に注記を置けます。
+
+```d2
+shape: sequence-diagram
+
+alice -> bob: メッセージ
+
+note: {
+    shape: page
+    alice."9:00 受付開始"
+}
 ```
 
 重要なルール
@@ -20,16 +122,18 @@ bob -> alice: 返信
 
 ```d2
 office: {
-    shape: sequence_diagram
+    shape: sequence-diagram
     alice: Alice
     bob: Bobby
 
     talk1: {
+        shape: edge-group
         alice -> bob: hi
         bob -> alice: hello
     }
 
     talk2: {
+        shape: edge-group
         # 同じaliceとbobを参照
         alice -> bob: bye
     }
@@ -44,7 +148,7 @@ office: {
 - メッセージの定義順序 -> 上から下への表示順序
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 # アクター順序を明示的に定義
 a; b; c; d
@@ -63,7 +167,7 @@ b -> d
 ネストしたオブジェクトで開始と終了を表現します。
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 alice.t1 -> bob
 alice.t2 -> bob.a
@@ -77,7 +181,7 @@ alice.t2 <- bob.a
 メッセージのサブセットをラベル付けします。
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 # アクターを事前定義(グループ使用時は必須)
 alice
@@ -100,7 +204,7 @@ life advice: {
 アクターにネストした接続なしのオブジェクトとして表現します。
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 alice -> bob
 
@@ -114,7 +218,7 @@ important: {
 ### セルフメッセージ
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 father -> father: 内的葛藤
 ```
@@ -125,7 +229,7 @@ father -> father: 内的葛藤
 ### メッセージのスタイル
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 scorer.t -> itemResponse.t: getItem()
 scorer.t <- itemResponse.t: item {
@@ -138,7 +242,7 @@ scorer.t <- itemResponse.t: item {
 アクターの`stroke`と`stroke-dash`がライフライン(縦線)に継承されます。
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 alice -> bob: メッセージ
 
@@ -151,7 +255,7 @@ alice.style: {
 ### アクターのシェイプ
 
 ```d2
-shape: sequence_diagram
+shape: sequence-diagram
 
 scorer: {
     shape: person

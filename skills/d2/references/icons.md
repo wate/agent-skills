@@ -31,7 +31,7 @@ my_logo: {
 ```
 
 スタンドアロンのアイコンシェイプ
--------------------------
+--------------------------------
 
 アイコンのみを表示したい場合は`shape: image`を指定します。
 
@@ -48,6 +48,27 @@ github: {
 
 server -> github
 ```
+
+### 画像のフィットと位置
+
+画像ファイルを表示する場合は、`shape.src`と`shape.fit`を図形の直下に書きます。
+`src`を入れ子のキーとして書くと、子要素として扱われてエラーになるため、`shape.`を付けます。
+
+```d2
+photo: {
+    shape: image
+    shape.src: ./photo.png
+    shape.fit: cover
+    shape.position: center-right
+}
+```
+
+- `shape.fit`: `contain`・`cover`・`fill`・`none`・`scale-down`のいずれか
+- `shape.position`: `center`・`center-right`などの位置指定
+- `icon.style.border-radius`: 画像の角を丸める
+- `shape.src: null`: 継承した画像を消す
+
+画像シェイプには子要素を置けません。
 
 アイコンの配置
 -------------------------
@@ -76,7 +97,7 @@ x: worker {
 無料アイコンコレクション
 -------------------------
 
-Terrastructが提供する無料アイコン集:
+Terrastructが提供する無料のアイコン集です。
 
 [https://icons.terrastruct.com](https://icons.terrastruct.com/)
 
@@ -93,14 +114,14 @@ vpc: VPC {
         font-color: green
         fill: white
     }
-    
+
     az: Availability Zone {
         style: {
             stroke: blue
             font-color: blue
             fill: white
         }
-        
+
         ec2: EC2 Instance {
             icon: https://icons.terrastruct.com/aws%2FCompute%2F_Instance%2FAmazon-EC2_C5_Instance_light-bg.svg
         }

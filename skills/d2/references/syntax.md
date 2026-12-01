@@ -85,8 +85,8 @@ clouds: {
 
 ### 特殊図形
 
-- `sequence_diagram` - シーケンス図
-- `sql_table` - データベーステーブル
+- `sequence-diagram` - シーケンス図
+- `sql-table` - データベーステーブル
 - `code` - コードブロック
 
 スタイル属性

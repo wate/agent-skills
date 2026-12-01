@@ -22,12 +22,12 @@ dagreで指定すると、描画がエラーで止まります(下の「レイ�
 
 ### 対象シェイプ
 
-以下のシェイプに適用可能:
+以下のシェイプに適用できます。
 
 - 基本シェイプ(rectangle, circle, oval等)
 - image
 - text
-- sql_table
+- sql-table
 - class
 - その他非コンテナシェイプ
 
@@ -54,14 +54,14 @@ big jerry: "" {
 big jerry -> small jerry
 ```
 
-### sql_tableの幅制御
+### sql-tableの幅制御
 
 ```d2
 users: {
-    shape: sql_table
+    shape: sql-table
     width: 300
 
-    id: int {constraint: primary_key}
+    id: int {constraint: primary-key}
     name: varchar(255)
 }
 ```
@@ -109,7 +109,7 @@ pod2: {
 -------------------------
 
 - 画像サイズは明示的に指定して統一感を出す
-- sql_tableやclassの幅は内容に応じて調整
+- sql-tableやclassの幅は内容に応じて調整
 - グリッド図内では`width`で要素を揃える
 - コンテナには指定しない(子要素の調整で対応)
 - 基本シェイプのサイズは必要な場合のみ指定

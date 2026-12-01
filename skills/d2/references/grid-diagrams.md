@@ -64,7 +64,7 @@ Non-voters
 ```
 
 支配方向(Dominant Direction)
--------------------------
+----------------------------
 
 行と列の両方を指定した場合、最初に出現したほうが支配方向になります。
 
@@ -90,14 +90,20 @@ grid-rows: 4
 ### 全体のギャップ
 
 ```d2
-grid-gap: 0  # または任意の値
+grid: {
+    grid-columns: 2
+    grid-gap: 0  # または任意の値
+}
 ```
 
 ### 個別のギャップ
 
 ```d2
-vertical-gap: 10
-horizontal-gap: 20
+grid: {
+    grid-columns: 2
+    vertical-gap: 10
+    horizontal-gap: 20
+}
 ```
 
 `grid-gap`は両方を同時に設定するショートカットです。
