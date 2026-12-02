@@ -84,7 +84,7 @@ VS Code Copilot Chatとopencodeのどちらでもない場合は、何もしま�
 
 ### VS Code Copilot Chatの場合
 
-SessionStartフックの登録状態を確認します。
+`sessionStart`フックの登録状態を確認します。
 
 1. プロジェクトルートで、このスキルのディレクトリ配下の`scripts/vscode-copilot/setup-hook.mjs`を`--check`付きで実行する
     - 次の例は、スキルを`.agents/skills/feedback/`に置いた場合である
@@ -225,7 +225,7 @@ How to apply
 登録はセットアップスクリプトで自動化できます。
 実行前の確認事項とオプションは、上記の組み込み方法を参照します。
 
-- VS Code Copilot Chat: `scripts/vscode-copilot/setup-hook.mjs`(SessionStartフックを`.github/hooks/feedback.json`へ登録)
+- VS Code Copilot Chat: `scripts/vscode-copilot/setup-hook.mjs`で`sessionStart`フックを登録
 - opencode: `scripts/opencode/setup-instructions.mjs`(`instructions`設定へ登録)
 
 スキルを`.agents/skills/feedback/`へ置いた場合、VS Code Copilot Chat向けはプロジェクトルートで次のように実行します。

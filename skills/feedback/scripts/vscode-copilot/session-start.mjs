@@ -41,11 +41,12 @@ function printJson(payload) {
  */
 function neutral(systemMessage = '') {
   if (systemMessage) {
-    printJson({ continue: true, systemMessage });
+    process.stderr.write(`${systemMessage}\n`);
+    printJson({ additionalContext: systemMessage });
     return;
   }
 
-  printJson({ continue: true });
+  printJson({});
 }
 
 /**

@@ -27,7 +27,7 @@ AGENTS.mdへ、セッション開始時に`.github/feedback/index.md`を確認�
 VS Code Copilot Chat
 -------------------------
 
-SessionStartフックによる強制注入に対応しています。
+`sessionStart`フックによる強制注入に対応しています。
 
 新規Copilot Chatセッション開始時に、`.github/feedback/index.md`が存在すればその内容をコンテキストへ強制注入します。存在しない場合は何もしません。
 

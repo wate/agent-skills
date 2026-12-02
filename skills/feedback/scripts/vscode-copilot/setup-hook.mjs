@@ -139,7 +139,7 @@ function resolveSessionStartPath(projectRoot) {
  */
 function buildHookContent(sessionStartPath) {
   const template = JSON.parse(readFileSync(TEMPLATE_PATH, 'utf8'));
-  const entry = template.hooks?.SessionStart?.[0];
+  const entry = template.hooks?.sessionStart?.[0];
   if (!entry || typeof entry.command !== 'string') {
     throw new Error(`ひな形の形式が想定と異なります: ${TEMPLATE_PATH}`);
   }
