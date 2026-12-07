@@ -71,6 +71,7 @@ AIがリネームや上書きを自動で決めることはありません。
 出力形式は次のテンプレートを正本とします。
 出力前に必ず読み込み、見出しの文言・順序・階層を一致させます。
 READMEは、書ける事実がない節を見出しごと省略します(例: コードがない段階のセットアップ手順と使用方法)。
+省略した節は、READMEの冒頭に節の名前と理由を書きます。
 
 - README(ソフトウェア開発向け): [assets/readme-software.md](assets/readme-software.md)
 - README(業務改善向け): [assets/readme-business.md](assets/readme-business.md)
