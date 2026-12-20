@@ -9,6 +9,9 @@
  * - feedback型の`metadata.last_seen`が`YYYY-MM-DD`の実在する日付か
  * - `index.md`の一覧の行数と、記録のファイル数が一致するか
  *
+ * 合格した場合は、精査の対象になる記録(`user_`以外)の件数も表示します。
+ * 件数が目安に届いていれば、精査の提案が要ることを知らせます。
+ *
  * `--report`でレポートのパスを渡したときだけ、節の構成(h1・h2の見出し)が
  * `assets/report-sample.md`と一致するかも検査します。
  * 項目ごとの見出し(h3以降)はレポートの内容で変わるため、比較の対象にしません。
@@ -40,6 +43,12 @@ const INDEX_FILENAME = 'index.md';
 
 /** feedback型の記録の接頭辞 */
 const FEEDBACK_PREFIX = 'feedback_';
+
+/** user型の記録の接頭辞(精査の対象に数えない) */
+const USER_PREFIX = 'user_';
+
+/** 精査を提案する件数の目安 */
+const REVIEW_THRESHOLD = 20;
 
 /** 日付の書式 */
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -328,6 +337,11 @@ try {
   const problems = validate(options);
   if (problems.length === 0) {
     console.log('OK: feedbackの記録の形式に問題はありません。');
+    const count = listMemoryFiles(options.memories).filter((name) => !name.startsWith(USER_PREFIX)).length;
+    console.log(`精査の対象になる記録: ${count}件(目安: ${REVIEW_THRESHOLD}件)`);
+    if (count >= REVIEW_THRESHOLD) {
+      console.log('目安に届いています。このセッションでまだ提案していなければ、応答の末尾で精査を提案してください。');
+    }
     process.exit(0);
   }
   for (const problem of problems) {

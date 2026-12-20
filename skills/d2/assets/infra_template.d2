@@ -1,0 +1,190 @@
+# インフラ構成図テンプレート(記入例つき)
+# =========================
+# 対象: {システム名}の推奨構成(対象に置き換える)
+# 使い方: 本ファイルの骨組みをコピーし、境界・ネットワーク・ノードを対象へ置き換える
+# 構成: レイアウトエンジン定義 -> 外部の要素 -> 境界・ネットワーク・ノード(入れ子) -> エッジ定義 -> スタイル定義
+# 記入例の構成は架空のもので、特定のクラウドを指さない
+
+## レイアウトエンジンとテーマの定義
+## -------------------------
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme: 0
+  }
+}
+
+direction: right
+
+## 外部の要素
+## -------------------------
+user: {
+  class: actor
+  label: "利用者"
+}
+
+internet: {
+  class: internet
+  label: "インターネット"
+}
+
+## 境界・ネットワーク・ノード
+## -------------------------
+# 入れ子の順: クラウド -> リージョン -> ネットワーク(VPC) -> サブネット -> ノード
+# 入力にない層は書かない(VPCやサブネットがない構成では、リージョンの中に直接ノードを置く)
+cloud: {
+  class: boundary_cloud
+  label: "クラウド: {クラウド名}"
+
+  region: {
+    class: boundary_region
+    label: "リージョン: 東京"
+
+    vpc: {
+      class: network
+      # IPアドレスは用途に応じて書き足す(書き足す場合はラベルの2行目に書く)
+      label: "VPC\n10.0.0.0/16"
+
+      public: {
+        class: subnet
+        label: "パブリックサブネット"
+
+        lb: {
+          class: load_balancer
+          label: "ロードバランサー"
+        }
+      }
+
+      private: {
+        class: subnet
+        label: "プライベートサブネット"
+
+        app: {
+          class: server
+          label: "アプリケーションサーバー"
+        }
+
+        db: {
+          class: database
+          label: "データベース"
+        }
+      }
+    }
+
+    storage: {
+      class: object_storage
+      label: "オブジェクトストレージ"
+    }
+  }
+}
+
+## エッジ定義
+## -------------------------
+# ポートは用途に応じて書き足す(書き足す場合はエッジのラベルに「プロトコル ポート」で書く)
+user -> internet
+internet -> cloud.region.vpc.public.lb: "HTTPS 443"
+cloud.region.vpc.public.lb -> cloud.region.vpc.private.app: "HTTP 80"
+cloud.region.vpc.private.app -> cloud.region.vpc.private.db: "MySQL 3306"
+cloud.region.vpc.private.app -> cloud.region.storage: "バックアップ"
+
+## スタイル定義
+## -------------------------
+classes: {
+  # 境界: 点線の枠で囲む
+  boundary_cloud: {
+    style: {
+      fill: "#fafafa"
+      stroke: "#616161"
+      stroke-dash: 5
+      font-color: "#424242"
+    }
+  }
+  boundary_region: {
+    style: {
+      fill: "#ffffff"
+      stroke: "#9e9e9e"
+      stroke-dash: 3
+      font-color: "#424242"
+    }
+  }
+  # ネットワーク: 実線の枠で囲む
+  network: {
+    style: {
+      fill: "#f1f8e9"
+      stroke: "#558b2f"
+      font-color: "#33691e"
+    }
+  }
+  subnet: {
+    style: {
+      fill: "#ffffff"
+      stroke: "#7cb342"
+      font-color: "#33691e"
+    }
+  }
+  # ノード: 種類ごとに形とアイコンを1つに決める
+  # アイコンはD2のアイコン集の汎用のもの(essentials・infra・tech)を基本にする
+  # クラウド会社が明示された場合は、そのクラウド会社のアイコンにiconを差し替える(汎用的に作るよう求められた場合を除く)
+  # 汎用のアイコンがない種類(ロードバランサー・関数・キュー)は、形だけで描く
+  actor: {
+    shape: image
+    icon: https://icons.terrastruct.com/essentials%2F365-user.svg
+  }
+  internet: {
+    shape: image
+    icon: https://icons.terrastruct.com/essentials%2F140-internet.svg
+  }
+  load_balancer: {
+    shape: hexagon
+    style: {
+      fill: "#e8f5e8"
+      stroke: "#388e3c"
+    }
+  }
+  server: {
+    shape: rectangle
+    icon: https://icons.terrastruct.com/tech%2F022-server.svg
+    style: {
+      fill: "#e8f5e8"
+      stroke: "#388e3c"
+    }
+  }
+  function: {
+    shape: oval
+    style: {
+      fill: "#e8f5e8"
+      stroke: "#388e3c"
+    }
+  }
+  firewall: {
+    shape: rectangle
+    icon: https://icons.terrastruct.com/infra%2F003-firewall.svg
+    style: {
+      fill: "#ffebee"
+      stroke: "#c62828"
+    }
+  }
+  database: {
+    shape: rectangle
+    icon: https://icons.terrastruct.com/essentials%2F117-database.svg
+    style: {
+      fill: "#fff3e0"
+      stroke: "#f57c00"
+    }
+  }
+  object_storage: {
+    shape: rectangle
+    icon: https://icons.terrastruct.com/infra%2F011-data-storage.svg
+    style: {
+      fill: "#fff3e0"
+      stroke: "#f57c00"
+    }
+  }
+  queue: {
+    shape: queue
+    style: {
+      fill: "#fff3e0"
+      stroke: "#f57c00"
+    }
+  }
+}

@@ -15,6 +15,7 @@ vars: {
 
 ## スイムレーン定義
 ## -------------------------
+# レーンは、作業をする人や部署ごとに作る。開始・判断・終了も、行う人のレーンに置く
 user_lane: {
   label: "ユーザー"
   style: {
@@ -23,8 +24,8 @@ user_lane: {
   }
 }
 
-system_lane: {
-  label: "システム"
+staff_lane: {
+  label: "担当部署"
   style: {
     fill: "#e3f2fd"
     stroke: "#bbdefb"
@@ -33,70 +34,70 @@ system_lane: {
 
 ## ノード定義
 ## -------------------------
-start_node: {
+user_lane.start_node: {
   class: start
   label: ""
 }
 
-activity1: {
+user_lane.activity1: {
   class: activity
   label: "活動1の説明"
 }
 
-decision1: {
+user_lane.decision1: {
   class: decision
   label: "条件判断?"
 }
 
-merge1: {
+user_lane.merge1: {
   class: merge
   label: ""
 }
 
-fork1: {
+user_lane.fork1: {
   class: fork_join
   label: "並行処理開始"
 }
 
-# 並行アクティビティ（スイムレーンの使用）
+# 並行アクティビティ
 user_lane.user_activity: {
   class: activity
   label: "ユーザー作業"
 }
 
-system_lane.system_activity: {
+staff_lane.staff_activity: {
   class: activity
-  label: "システム処理"
+  label: "担当部署の作業"
 }
 
-join1: {
+user_lane.join1: {
   class: fork_join
   label: "並行処理合流"
 }
 
-object1: {
+user_lane.object1: {
   class: object
   label: "成果物"
 }
 
-end_node: {
+user_lane.end_node: {
   class: end
   label: ""
 }
 
 ## エッジ定義
 ## -------------------------
-start_node -> activity1: "開始"
-activity1 -> decision1: "処理完了"
-decision1 -> fork1: "Yes"
-decision1 -> merge1: "No"
-fork1 -> user_lane.user_activity: ""
-fork1 -> system_lane.system_activity: ""
-user_lane.user_activity -> join1: ""
-system_lane.system_activity -> join1: ""
-join1 -> merge1: ""
-merge1 -> object1: "成果物作成"
-object1 -> end_node: "完了"
+user_lane.start_node -> user_lane.activity1: "開始"
+user_lane.activity1 -> user_lane.decision1: "処理完了"
+user_lane.decision1 -> user_lane.fork1: "Yes"
+user_lane.decision1 -> user_lane.merge1: "No"
+user_lane.fork1 -> user_lane.user_activity: ""
+user_lane.fork1 -> staff_lane.staff_activity: ""
+user_lane.user_activity -> user_lane.join1: ""
+staff_lane.staff_activity -> user_lane.join1: ""
+user_lane.join1 -> user_lane.merge1: ""
+user_lane.merge1 -> user_lane.object1: "成果物作成"
+user_lane.object1 -> user_lane.end_node: "完了"
 
 ## スタイル定義
 ## -------------------------

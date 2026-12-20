@@ -1,6 +1,6 @@
 ---
 name: drawio
-description: draw.io XML形式の図表ファイル(.drawio, .xml)の作成・読み取り・編集、およびPNG/SVG/PDFへのエクスポートを行う際に必ず参照する。mxfile/mxCell構造のテンプレート、XML直接編集パターン、D2/Mermaidとの使い分け基準等のプロジェクト固有ルールを提供。ユーザーが「draw.io」「drawio」「diagrams.net」「.drawio」「スイムレーン図」「業務フロー図」「ワークフロー図」「ER図」「ワイヤーフレーム」「画面イメージ」に言及された場合は必ずこのスキルを読み込むこと
+description: draw.io XML形式の図表ファイル(.drawio, .xml)の作成・読み取り・編集、およびPNG/SVG/PDFへのエクスポートを行う際に必ず参照する。mxfile/mxCell構造のテンプレート、XML直接編集パターン、D2/Mermaidとの使い分け基準等のプロジェクト固有ルールを提供。ユーザーが「draw.io」「drawio」「diagrams.net」「.drawio」「スイムレーン図」「業務フロー図」「ワークフロー図」「ER図」「インフラ構成図」「ワイヤーフレーム」「画面イメージ」に言及された場合は必ずこのスキルを読み込むこと
 user-invocable: true
 ---
 draw.io XML形式図表ファイル操作
@@ -34,6 +34,7 @@ draw.io XML形式の図表ファイルの作成・読み取り・編集をプロ
 - システムフロー図やビジネスプロセス図の作成
 - UML図(クラス図、シーケンス図、状態遷移図など)の生成
 - システム構成図やネットワーク図の作成
+- クラウドのインフラ構成図の作成
 - 顧客へ見せる画面イメージ(ワイヤーフレーム)の作成
 - 既存draw.ioファイルの読み込みと要素情報の抽出
 - `mxfile`・`mxCell`を含むXMLの直接編集
@@ -198,6 +199,7 @@ draw.io XML文書の基本構造は以下の通りです。
 
 この配色はdraw.ioの標準パレットと同じ値で、GUIで手直ししても標準の色と混ざりません。
 `d2`スキルの推奨カラーパレットとは、意図的にそろえていません。
+インフラ構成図は、この表を使わず、[ネットワーク図形](references/shapes/networks.md)の「インフラ構成図で使う図形」の色で描きます。
 
 ### スタイル属性リファレンス
 
@@ -243,6 +245,7 @@ draw.io XML文書の基本構造は以下の通りです。
 - [ER図の生成](references/er-diagram.md): 概要ER図の生成手順、カーディナリティ判定、レイアウト
 - [スイムレーン図の生成](references/swimlane.md): 業務プロセスのスイムレーン図の生成手順
 - [ワイヤーフレームの生成](references/wireframe.md): 顧客へ見せる画面イメージの生成手順
+- [インフラ構成図の生成](references/infra-diagram.md): クラウドの境界・ネットワーク・ノードを入れ子にした構成図の生成手順
 
 作成手順
 -------------------------
@@ -253,6 +256,7 @@ draw.io XML文書の基本構造は以下の通りです。
     - スイムレーン図: [サンプル](assets/workflow_example.drawio)と[生成手順](references/swimlane.md)
     - ER図: [サンプル](assets/er_diagram_example.drawio)と[生成手順](references/er-diagram.md)
     - ワイヤーフレーム: [サンプル](assets/wireframe_example.drawio)と[生成手順](references/wireframe.md)
+    - インフラ構成図: [サンプル](assets/infra_diagram_example.drawio)と[生成手順](references/infra-diagram.md)
     - その他の図: [実装例とサンプルコード](references/examples.md)の該当する例
 2. 出力する前に、サンプルを開いて読み込みます
 3. サンプルの構成に合わせて書きます

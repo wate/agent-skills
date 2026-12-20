@@ -21,7 +21,7 @@ AGENTS.mdへ、セッション開始時に`.github/feedback/index.md`を確認�
 記載例は次のとおりです。
 
 ```markdown
-- セッション開始時に[メモリ索引](.github/feedback/index.md)を確認し、蓄積された情報を内在化する
+- セッション開始時に[メモリ索引](.github/feedback/index.md)を確認し、作業内容が発動条件に当たる記録だけを、その作業の前提にする
 ```
 
 VS Code Copilot Chat
