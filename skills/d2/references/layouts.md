@@ -89,6 +89,21 @@ d2 --layout=elk input.d2
 D2_LAYOUT=elk d2 input.d2
 ```
 
+図のレイアウト種別(layout)
+--------------------------
+
+`layout`を図かコンテナに書くと、その範囲の配置の型を選べます(v0.12.0から)。
+`layout-engine`(dagre・ELK・TALA)とは別の指定です。
+
+- `layout: sequence`: シーケンス図
+- `layout: grid`: グリッド図
+- `layout: orthogonal`: 直交配置(TALAが必要)
+- `layout: hierarchical`: 階層配置(TALAが必要)
+- `layout: cycle`: 循環配置(TALAが必要)
+
+`layout`を省略した場合は、`layout-engine`の配置に任せます。
+TALAでは、`layout`を省略すると`auto`になり、見やすい配置を選びます。
+
 レイアウトエンジン固有の機能
 ----------------------------
 

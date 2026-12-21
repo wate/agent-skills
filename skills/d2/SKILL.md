@@ -49,7 +49,7 @@ D2言語形式の図表ファイルの作成・読み取り・編集をプログ
 
 ### 必要な環境・ツール
 
-- D2コマンドラインツール(v0.10.1以降)
+- D2コマンドラインツール(v0.12.0以降)
 - テキストエディタ
 - 画像変換が必要な場合は出力先ディレクトリへの書き込み権限
 
@@ -77,7 +77,7 @@ go install oss.terrastruct.com/d2@latest
 
 #### 版を上げる
 
-`d2 --version`がv0.10.1より古い場合は、入れた方法に合わせて版を上げます。
+`d2 --version`がv0.12.0より古い場合は、入れた方法に合わせて版を上げます。
 どの方法で入れたかは、`command -v d2`のパスと`brew list --versions d2`の結果で判断できます。
 
 ```bash
@@ -244,11 +244,12 @@ TALAはD2の本体に組み込まれており、D2と同じライセンス(MPL-2
 図を新しく作る場合は、次の順で進めます。
 
 1. 書き始める前に、`d2 --version`で版を確かめます
-    - v0.10.1より古い場合は、「D2のインストール」の「版を上げる」の方法を示し、版を上げるか、古い版のまま進めるかを依頼者に確かめます。決まるまで書き始めません
+    - v0.12.0より古い場合は、「D2のインストール」の「版を上げる」の方法を示し、版を上げるか、古い版のまま進めるかを依頼者に確かめます。決まるまで書き始めません
     - 版はAIが自分で上げず、依頼者の判断に任せます
     - 古い版のまま進める場合は、その版が受け付ける記法に合わせます
-        - v0.10.1未満では、推奨記法(`theme`・`sql-table`・`primary-key`・`foreign-key`・`sequence-diagram`)を使いません
-        - 代わりに旧記法(`theme-id`・`sql_table`・`primary_key`・`foreign_key`・`sequence_diagram`)を使い、非推奨の警告は受け入れます
+        - v0.12.0未満では、`layout: sequence`を使わず`shape: sequence-diagram`を使い、非推奨の警告は受け入れます
+        - v0.10.1未満では、推奨記法(`theme`・`sql-table`・`primary-key`・`foreign-key`)を使いません
+        - 代わりに旧記法(`theme-id`・`sql_table`・`primary_key`・`foreign_key`)を使い、非推奨の警告は受け入れます
         - v0.10.0未満では`vars.d2-config.data`のエンジンの設定(`dagre-nodesep`など)が無視されます
         - v0.10.0未満では`d2 fmt`の`--diff`とテーマの名前指定がエラーで止まります
 2. 図種を決め、「テンプレートファイル」節から対応するテンプレート(`assets/`)を特定します
@@ -329,6 +330,7 @@ TALAはD2の本体に組み込まれており、D2と同じライセンス(MPL-2
 
 記入例: [assets/system_sequence_example.d2](assets/system_sequence_example.d2) / [assets/workflow_sequence_example.d2](assets/workflow_sequence_example.d2)
 
+- `layout: sequence`で宣言する
 - システムシーケンス図: コンポーネント形状定義(user, app, database, external)
 - 業務シーケンス図: アクター形状定義(person, department, system, external)
 - 業務メッセージ種別のスタイル(依頼、承認、報告、通知)
@@ -402,7 +404,7 @@ D2言語の詳細な機能や高度な使い方については、以下のリフ
 
 ### 図表タイプ
 
-- [シーケンス図](references/sequence-diagrams.md): 生成手順、v2の機能(グループ・分岐・番号・注記)、スコープルール、アクター順序、スパン、ノート
+- [シーケンス図](references/sequence-diagrams.md): 生成手順、`layout: sequence`の設定(番号・ヘッダーの繰り返し・間隔)、グループ・分岐・スパン・注記、アクターの寿命、メッセージのタイミング、スコープルール、アクター順序
 - [SQLテーブル](references/sql-tables.md): `sql-table`形式、制約表記、複合主キー、外部キー接続
 - [UMLクラス図](references/uml-classes.md): class形式、可視性記号、メソッド/フィールド定義
 - [グリッド図](references/grid-diagrams.md): grid-rows/grid-columns、gap制御、整列テクニック

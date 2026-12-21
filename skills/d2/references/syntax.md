@@ -85,9 +85,12 @@ clouds: {
 
 ### 特殊図形
 
-- `sequence-diagram` - シーケンス図
 - `sql-table` - データベーステーブル
 - `code` - コードブロック
+
+シーケンス図は`shape`ではなく`layout: sequence`で宣言します(v0.12.0から)。
+`shape: sequence-diagram`はv0.12.0で非推奨になりました。
+詳細は`sequence-diagrams.md`を参照してください。
 
 スタイル属性
 -------------------------
