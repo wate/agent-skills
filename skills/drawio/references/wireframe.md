@@ -139,7 +139,7 @@
 
 ### 8. 見た目の確認
 
-`xmllint --noout`で構文を検証した後、ページごとにPNGへ書き出して画像を読み込みます。
+`SKILL.md`の「作成手順」の4に従って構文とIDの重複を調べた後、ページごとにPNGへ書き出して画像を読み込みます。
 
 ```bash
 drawio --export --format png --page-index 1 --output page1.png wireframe.drawio
