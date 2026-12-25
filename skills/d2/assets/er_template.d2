@@ -13,7 +13,7 @@ vars: {
 users: {
   class: entity
   label: "users"
-  id: "INT (PK)"
+  id: INT {constraint: primary-key}
   name: "VARCHAR(100)"
   created: "DATETIME"
 }
@@ -21,8 +21,8 @@ users: {
 orders: {
   class: entity
   label: "orders"
-  id: "INT (PK)"
-  user_id: "INT (FK)"
+  id: INT {constraint: primary-key}
+  user_id: INT {constraint: foreign-key}
   total: "DECIMAL(10,2)"
   created: "DATETIME"
 }
@@ -30,19 +30,20 @@ orders: {
 order_items: {
   class: entity
   label: "order_items"
-  id: "INT (PK)"
-  order_id: "INT (FK)"
-  product_id: "INT (FK)"
+  id: INT {constraint: primary-key}
+  order_id: INT {constraint: foreign-key}
+  product_id: INT {constraint: foreign-key}
   quantity: "INT"
 }
 
-users -> orders: 1:N {
+# ひな形のelkでは、線がキーの行どうしを結ぶ
+users.id -> orders.user_id: 1:N {
   style: {
     stroke-dash: 3
   }
 }
 
-orders -> order_items: 1:N {
+orders.id -> order_items.order_id: 1:N {
   style: {
     stroke-dash: 3
   }
@@ -52,8 +53,9 @@ classes: {
   entity: {
     shape: sql-table
     style: {
-      fill: "#e1d5e7"
-      stroke: "#9673a6"
+      fill: "#9673a6" # 見出しの背景
+      stroke: "#ffffff" # 本体の背景
+      font-color: "#ffffff" # 見出しの文字
     }
   }
 }

@@ -94,57 +94,10 @@ go install oss.terrastruct.com/d2@latest
 リリースではDebian/Ubuntu向けの`.deb`とRHEL系向けの`.rpm`も配布しています。
 配布物から入れた場合は、同じ配布物の新しい版を入れ直します。
 
-### 前提知識
-
-- D2言語の基本構文(ノード、エッジ、コンテナ)
-- レイアウトエンジンの特性(dagre、ELK、TALA)
-- D2のスタイル設定方法
-- SVG/PNG出力の基本操作
-
 仕様
 -------------------------
 
-### 基本的な構造
-
-D2ファイルの基本構造は以下の通りです。
-
-```d2
-# 図表タイトル
-# =========================
-
-vars: {
-  d2-config: {
-    layout-engine: elk       # elk (雛形のない図の既定) / dagre / tala
-    theme: 0                 # テーマIDを指定
-  }
-}
-
-# ノード定義
-node1: ラベル1
-node2: ラベル2
-
-# エッジ定義
-node1 -> node2: 接続ラベル
-```
-
-#### 主要な要素
-
-- ノード: 図表上の要素(四角形、円、菱形など)
-- エッジ: ノード間の接続線と関係性
-- コンテナ: 関連するノードをグループ化
-- スタイル: 色、形、レイアウトなどの見た目制御
-- shape: ノードの図形タイプを指定
-
-#### 次のステップ
-
-詳細な構文や高度な使い方については、以下を参照してください。
-
-- [テンプレートファイル](#テンプレートファイル) - すぐに使えるテンプレート
-- [リファレンスドキュメント](#d2公式ドキュメント-リファレンス) - 機能別の詳細説明
-
-### D2ファイル構造の基本
-
-#### 推奨されるファイル構造
+### 推奨されるファイル構造
 
 ```d2
 # {図表タイトル}
@@ -155,7 +108,7 @@ node1 -> node2: 接続ラベル
 ## -------------------------
 vars: {
   d2-config: {
-    layout-engine: dagre
+    layout-engine: dagre  # 選び方は「レイアウトエンジンの選択指針」
     theme: 0
   }
 }
@@ -170,18 +123,12 @@ vars: {
 
 ## スタイル定義
 ## -------------------------
-# グローバルなスタイルのみを冒頭に置くことを推奨
-# 詳細なスタイルは末尾にまとめる
-style: {
-  fill: "#ffffff"  # ここにグローバルstyle定義
-}
-
 classes: {
   # ここにclasses定義
 }
 ```
 
-#### 外部ファイルの読み込みと共通スタイル化
+### 外部ファイルの読み込みと共通スタイル化
 
 D2は`@file`と`...@file`による外部`.d2`ファイルの読み込みに対応しています。
 共通の`classes`や接続スタイル、`globs`を別ファイルに切り出し、個別の図では参照だけを書く構成を推奨します。
@@ -211,21 +158,21 @@ classes: {
 - コメントは見やすさのために参照側にも残して構いません。
 - importをまたいで共通の`glob`を効かせたい場合は、通常の`*`/`**`ではなく`***`を検討します。
 
-#### レイアウトエンジンの選択指針
+### レイアウトエンジンの選択指針
 
-| レイアウトエンジン | 適した図表タイプ                                                     | 特徴                                                                                                                  |
-| ------------------ | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `dagre`            | 階層の図を素早く描く場合(雛形のフローチャート・アクティビティ図など) | デフォルト。速く、階層型の配置が得意。2018年に開発が止まっており、階層でない図も階層で並べる。折れ曲がる接続は曲線    |
-| `elk`              | 雛形のない図の既定。階層構造、ツリー図、システム構成図               | 保守が続く成熟したエンジン。接続は既定で直角。`elk-algorithm`で配置の型(木・放射状など)を選べる                       |
-| `tala`             | 階層でないアーキテクチャ図、位置や方向を固定したい図                 | 直交配置。`top`/`left`による座標固定、コンテナ単位の`direction`指定に対応。ランダム性があり、小さな変更で配置が変わる |
+次の順で決めます。
 
-雛形(`assets/`)がある図は、雛形の`layout-engine`の指定に従います。雛形のない図は、ELKを既定にします。
+1. 雛形(`assets/`)がある図は、雛形の`layout-engine`の指定に従います
+2. 雛形のない図は`dagre`にします。始まりから順に読める配置になりやすいためです
+3. 次の場合は`elk`にします
+    - 枠を何重にも入れ子にする構成図。`dagre`では、線や文字が枠と重なりやすくなります
+    - 表の行どうしを線で結ぶ図。`dagre`では、線が表全体を結びます
+    - 枠に大きさを指定する図と、枠とその中の図形を線で結ぶ図。`dagre`では描画がエラーで止まります
+4. 階層でない構成図や、位置や方向を固定したい図で配置が合わない場合は`tala`を試します
 
-TALAはD2の本体に組み込まれており、D2と同じライセンス(MPL-2.0)で利用できます。
-利用可否は`d2 layout`の出力(`tala (built-in)`と表示されるか)で確認してください。
-トレードオフを含む詳細は[レイアウトエンジン](references/layouts.md)を参照してください。
+各エンジンの特徴と設定は、[レイアウトエンジン](references/layouts.md)を参照してください。
 
-#### 推奨カラーパレット
+### 推奨カラーパレット
 
 | 要素種別          | 塗りつぶし色 | 線色    | 用途                            |
 | ----------------- | ------------ | ------- | ------------------------------- |
@@ -252,13 +199,14 @@ TALAはD2の本体に組み込まれており、D2と同じライセンス(MPL-2
         - 代わりに旧記法(`theme-id`・`sql_table`・`primary_key`・`foreign_key`)を使い、非推奨の警告は受け入れます
         - v0.10.0未満では`vars.d2-config.data`のエンジンの設定(`dagre-nodesep`など)が無視されます
         - v0.10.0未満では`d2 fmt`の`--diff`とテーマの名前指定がエラーで止まります
-2. 図種を決め、「テンプレートファイル」節から対応するテンプレート(`assets/`)を特定します
-    - 図種別の生成手順がある場合(`references/`のフローチャート、アクティビティ図、画面遷移図、シーケンス図、インフラ構成図)は、それも読み込みます
+2. 図種を決め、「図種別のテンプレートと生成手順」節から、対応するテンプレート(`assets/`)と生成手順(`references/`)を特定し、生成手順を読み込みます
 3. 出力する前に、テンプレートを開いて読み込みます
 4. テンプレートの構成に合わせて書きます
     - 節のコメント(`## ノード定義`等)がある場合は、その順序を変えません
     - `classes`はテンプレートの定義を使い、記憶にもとづいて書き換えません
     - 仕様にある要素と関係だけを書きます
+    - 流れの矢印の言葉は、分岐の条件、変わるきっかけ、受け渡すものだけにします
+        - 前後の箱の言い直し(「登録する」の後の「登録完了」など)や、図にない番号への参照(「ステップ3へ戻る」など)は書きません
 5. 出力後、`d2 validate <ファイル>`で構文を検証します
     - 終了コードが0以外の場合は、表示された行を直して再検証します
     - 非推奨の警告が出た場合は、推奨記法へ直してから終えます
@@ -270,7 +218,14 @@ TALAはD2の本体に組み込まれており、D2と同じライセンス(MPL-2
         - `failed to fmt`で始まるエラーが出た場合は、構文の誤りです。表示された行を直して確かめ直します
         - 差分だけが出た場合は、文書の整形方針に合わせて`d2 fmt <ファイル>`を適用します
 
-「テンプレートファイル」節の説明は索引であり、テンプレートの代わりにはなりません。
+6. `.d2`ファイルを書いた場合は、画像にして見た目を確かめます
+    - `d2 <ファイル> <一時フォルダー>/<名前>.png`で画像にし、開いて見ます。画像は、依頼されていなければ成果物に含めません
+    - 文字どうしの重なり、関係のない図形を横切る線、流れの始まりの位置を見ます
+    - 見つけたら、ノードを書く順序、`direction`、言葉の長さ、レイアウトエンジンを見直し、もう一度見ます
+    - 直しきれない所は、応答で伝えます
+    - 画像にできない、または画像を見られない環境では、見た目が未確認であることを伝えます
+
+「図種別のテンプレートと生成手順」節の説明は索引であり、テンプレートの代わりにはなりません。
 
 トラブルシューティング
 -------------------------
@@ -306,121 +261,74 @@ TALAはD2の本体に組み込まれており、D2と同じライセンス(MPL-2
 
 ### 品質制約
 
-- 論理的整合性: フローの循環参照(無限ループ)作成禁止、すべてのフローに明確な終了条件必須
+- 論理的整合性: 選び直しや差し戻しのように前へ戻る矢印は、仕様どおりに書く。終わりのある流れは、どこからでも終了へたどり着けるようにする
 - 視覚的明瞭性: 過度な複雑化による理解困難回避、装飾目的の余分な要素追加禁止
 - 整合性: 提供された仕様に存在しない要素や関係の追加禁止
 
-テンプレートファイル
--------------------------
-
-すぐに使えるD2テンプレートファイルを用意しています。
-プロジェクトにコピーしてカスタマイズしてください。
+図種別のテンプレートと生成手順
+------------------------------
 
 ### システムフローチャート
 
-[assets/flowchart_template.d2](assets/flowchart_template.d2)
-
-- 7種類のShape定義(`process` / `decision` / `terminal` / `data` / `storage` / `subprocess` / `exception`)
-- 技術フローチャート用のスタイル設定
 - 用途: アルゴリズム、処理フロー、制御フロー
+- テンプレート: [assets/flowchart_template.d2](assets/flowchart_template.d2)
+- 生成手順: [references/flowchart.md](references/flowchart.md)
 
 ### シーケンス図(システム・業務共通)
 
-[assets/sequence_template.d2](assets/sequence_template.d2)
-
-記入例: [assets/system_sequence_example.d2](assets/system_sequence_example.d2) / [assets/workflow_sequence_example.d2](assets/workflow_sequence_example.d2)
-
-- `layout: sequence`で宣言する
-- システムシーケンス図: コンポーネント形状定義(user, app, database, external)
-- 業務シーケンス図: アクター形状定義(person, department, system, external)
-- 業務メッセージ種別のスタイル(依頼、承認、報告、通知)
 - 用途: システム間連携、API設計、業務プロセス、承認フロー
+- テンプレート: [assets/sequence_template.d2](assets/sequence_template.d2)
+    - 記入例: [システム向け](assets/system_sequence_example.d2)、[業務向け](assets/workflow_sequence_example.d2)
+    - 参加者と業務メッセージ種別の`classes`は、システム向けと業務向けに分かれています
+- 生成手順: [references/sequence-diagrams.md](references/sequence-diagrams.md)
 
 ### 画面遷移図
 
-[assets/screen_flow_template.d2](assets/screen_flow_template.d2)
-
-- 画面種別のclass定義(screen, modal, process, external)
-- 遷移種別の表現(通常遷移、リダイレクト)
 - 用途: UI設計、画面設計、ユーザーフロー
-
-詳細な設計原則とレイアウト手法は[references/screen-flow.md](references/screen-flow.md)を参照してください。
+- テンプレート: [assets/screen_flow_template.d2](assets/screen_flow_template.d2)
+- 生成手順: [references/screen-flow.md](references/screen-flow.md)
 
 ### アクティビティ図
 
-[assets/activity_template.d2](assets/activity_template.d2)
-
-- UMLアクティビティ図のShape定義
-- スイムレーンによる責任範囲明確化
-- 用途: 業務プロセス、ワークフロー、並行処理
+- 用途: 担当者ごとの業務プロセス、ワークフロー、並行処理
+- テンプレート: [assets/activity_template.d2](assets/activity_template.d2)
+- 生成手順: [references/activity.md](references/activity.md)
 
 ### インフラ構成図
 
-[assets/infra_template.d2](assets/infra_template.d2)
-
-- 境界(クラウド・リージョン) -> ネットワーク(VPC・サブネット) -> ノードの入れ子
-- ノードの種類ごとのclass定義(D2のアイコン集の汎用のアイコンを使う。クラウド会社が明示された場合は、そのクラウド会社のアイコンに差し替える)
-- IPアドレスとポートを書き足した例
 - 用途: クラウドのサーバー・ネットワークの配置と通信
-
-詳細な生成手順は[references/infra-diagram.md](references/infra-diagram.md)を参照してください。
+- テンプレート: [assets/infra_template.d2](assets/infra_template.d2)
+- 生成手順: [references/infra-diagram.md](references/infra-diagram.md)
 
 ### ER図
 
-[assets/er_template.d2](assets/er_template.d2)
-
-- `sql-table`を使ったテーブル定義
-- 1:Nリレーションの表現
 - 用途: データモデル概要、テーブル関係の可視化
+- テンプレート: [assets/er_template.d2](assets/er_template.d2)
+- 記法: [references/sql-tables.md](references/sql-tables.md)
 
 ### UMLクラス図
 
-[assets/uml_class_template.d2](assets/uml_class_template.d2)
-
-- class形式のクラス定義
-- 可視性記号とメソッド/フィールドの記載
 - 用途: クラス構造、責務分割、関係性の可視化
+- テンプレート: [assets/uml_class_template.d2](assets/uml_class_template.d2)
+- 記法: [references/uml-classes.md](references/uml-classes.md)
 
 ### ユースケース図
 
-[assets/usecase_template.d2](assets/usecase_template.d2)
-
-- アクターとユースケースの基本形
-- システム境界の表現
 - 用途: 要求整理、機能と利用者の関係整理
+- テンプレート: [assets/usecase_template.d2](assets/usecase_template.d2)
 
-D2公式ドキュメント リファレンス
--------------------------------
-
-D2言語の詳細な機能や高度な使い方については、以下のリファレンスドキュメントを参照してください。
-
-### 基本機能
+機能別のリファレンス
+-------------------------
 
 - [基本構文](references/syntax.md): ノード定義、エッジ定義、コンテナ、図形、スタイル属性、クラス機能
-- [レイアウトエンジン](references/layouts.md): dagre/ELK/TALAの選択基準、レイアウト固有機能、direction指定
+- [レイアウトエンジン](references/layouts.md): dagre/ELK/TALAの特徴、レイアウト固有機能、direction指定
 - [スタイル](references/style.md): 全スタイル属性の簡潔なリスト(opacity, stroke, fill, stroke-width等)
 - [クラス](references/classes.md): 再利用可能なスタイル定義、複数クラス適用、優先順位
 - [テーマ](references/themes.md): テーマ指定方法、ダークモード、カスタマイズ
-
-### 図表タイプ
-
-- [シーケンス図](references/sequence-diagrams.md): 生成手順、`layout: sequence`の設定(番号・ヘッダーの繰り返し・間隔)、グループ・分岐・スパン・注記、アクターの寿命、メッセージのタイミング、スコープルール、アクター順序
-- [SQLテーブル](references/sql-tables.md): `sql-table`形式、制約表記、複合主キー、外部キー接続
-- [UMLクラス図](references/uml-classes.md): class形式、可視性記号、メソッド/フィールド定義
 - [グリッド図](references/grid-diagrams.md): grid-rows/grid-columns、gap制御、整列テクニック
-- [画面遷移図](references/screen-flow.md): 生成手順、画面種別・遷移種別の判定、依存関係の表現
-- [システムフローチャート](references/flowchart.md): 生成手順、処理要素の特定、shape対応
-- [アクティビティ図](references/activity.md): 生成手順、スイムレーン設計、並行処理の表現
-- [インフラ構成図](references/infra-diagram.md): 生成手順、境界・ネットワーク・ノードの入れ子、形とアイコンの割り当て、IPアドレスとポートの書き足し
-
-### 高度な機能
-
 - [アイコン](references/icons.md): icon指定、画像URL、shape: imageの使用
 - [テキスト](references/text.md): Markdown/コードブロック/LaTeX記法、ブロック文字列
 - [寸法設定](references/dimensions.md): width/height指定の制約
 - [位置設定](references/positions.md): near値、ラベル/アイコン位置、top/left(TALA)
-
-### 表現スタイル
-
 - [スケッチモード](references/sketch.md): 手書き風レンダリングの有効化方法
 - [インタラクティブ](references/interactive.md): tooltip、link属性

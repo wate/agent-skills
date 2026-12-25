@@ -253,7 +253,7 @@ draw.io XML文書の基本構造は以下の通りです。
 図を新しく作る場合は、次の順で進めます。
 
 1. 図種に対応するサンプルと生成手順を特定します
-    - スイムレーン図: [サンプル](assets/workflow_example.drawio)と[生成手順](references/swimlane.md)
+    - スイムレーン図: [サンプル](assets/workflow_example.drawio)、[サブルーチンに分けるサンプル](assets/workflow_subroutine_example.drawio)と[生成手順](references/swimlane.md)
     - ER図: [サンプル](assets/er_diagram_example.drawio)と[生成手順](references/er-diagram.md)
     - ワイヤーフレーム: [サンプル](assets/wireframe_example.drawio)と[生成手順](references/wireframe.md)
     - インフラ構成図: [サンプル](assets/infra_diagram_example.drawio)と[生成手順](references/infra-diagram.md)
@@ -266,7 +266,14 @@ draw.io XML文書の基本構造は以下の通りです。
 4. 出力後、`xmllint --noout <ファイル>`でXMLの構文を検証します
     - 終了コードが0以外の場合は、表示された行を直して再検証します
     - 画像の出力が必要な場合は、`--export`の終了コードと出力ファイルの有無も確認します([形式変換CLIリファレンス](references/cli_usage.md)を参照)
-    - `xmllint`が使えない環境では、未検証である旨を依頼者へ伝えて終えます
+    - `xmllint`が使えない環境では、未検証である旨を依頼者へ伝えます
+5. `drawio`コマンドが使える場合は、`--page-index`で1ページずつPNGへ書き出し、画像を開いて見ます
+    - ページを指定しないと1ページ目だけが出力されます([形式変換CLIリファレンス](references/cli_usage.md)を参照)
+    - 1枚を画面に収めたときに、文字が読めること
+    - 線が、文字や、つながっていない要素に重なっていないこと
+    - 文字が図形からはみ出していないこと
+    - 崩れていた場合は、直して書き出し直します。画像は確認用で、出力先には残しません
+    - 画像を見られない場合は、見た目を確認していない旨を依頼者へ伝えます
 
 「詳細リファレンス」節の一覧は索引であり、サンプルの代わりにはなりません。
 

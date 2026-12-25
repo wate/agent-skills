@@ -5,10 +5,13 @@
 
 vars: {
   d2-config: {
-    layout-engine: elk
+    layout-engine: dagre
     theme: 0
   }
 }
+
+# 左にアクター、右に機能を置く。上下に並べると、線がアクターの名前に重なる
+direction: right
 
 利用者: {
   class: actor

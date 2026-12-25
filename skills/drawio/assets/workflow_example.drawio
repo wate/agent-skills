@@ -12,7 +12,7 @@
 
         <!-- 開始ノード -->
         <mxCell id="start" value="顧客からの&#xa;問い合わせ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="sales-lane">
-          <mxGeometry x="30" y="70" width="100" height="60" as="geometry" />
+          <mxGeometry x="60" y="70" width="100" height="60" as="geometry" />
         </mxCell>
 
         <!-- 営業部の処理 -->
@@ -61,7 +61,7 @@
 
         <!-- 終了ノード -->
         <mxCell id="end" value="出荷完了" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="quality-lane">
-          <mxGeometry x="1040" y="80" width="100" height="60" as="geometry" />
+          <mxGeometry x="1040" y="70" width="100" height="60" as="geometry" />
         </mxCell>
 
         <!-- フロー矢印の定義 -->
@@ -100,11 +100,11 @@
         </mxCell>
 
         <!-- 否認時のフィードバック矢印 -->
-        <mxCell id="arrow-reject" value="否認" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=0;exitY=1;entryX=0.5;entryY=1;strokeColor=#d6b656;dashed=1;" edge="1" parent="1" source="sales-decision" target="sales-process1">
+        <mxCell id="arrow-reject" value="否認" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=1;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="sales-decision" target="sales-process1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="410" y="200" />
-              <mxPoint x="250" y="200" />
+              <mxPoint x="460" y="245" />
+              <mxPoint x="290" y="245" />
             </Array>
           </mxGeometry>
         </mxCell>

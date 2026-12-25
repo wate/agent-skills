@@ -93,7 +93,7 @@ draw.io --export --format <format> --output <output> <input>
 | `--embed-diagram` | `-e`   | 出力画像にソースの draw.io XML を埋め込む     |
 | `--page-index`    | `-p`   | エクスポートするページ番号(1 始まり)          |
 | `--page-count`    |        | エクスポートするページ数                      |
-| `--all-pages`     |        | 全ページをエクスポート                        |
+| `--all-pages`     | `-a`   | 全ページをエクスポート(PDFだけで有効)         |
 | `--transparent`   |        | PNG の背景を透過にする                        |
 | `--scale`         |        | 出力スケールを倍率で指定(例: `2.0` = 2倍)     |
 
@@ -131,6 +131,24 @@ draw.io --export --embed-diagram --format svg --output er.drawio.svg er.drawio
 draw.io --export --embed-diagram --format pdf --output er.drawio.pdf er.drawio
 ```
 
+### 複数ページのファイルをPNG・SVGにエクスポート
+
+PNGとSVGは、1ファイルに1ページだけを出力します。
+`--page-index`を付けないと、1ページ目だけが出力され、2ページ目以降がないことは表示されません。
+`--all-pages`を付けても同じです。
+
+ページごとに番号を指定し、ファイル名に`page{番号}`を入れて出力します。
+
+```bash
+f=diagram.drawio
+pages=$(grep -o '<diagram[ >]' "$f" | wc -l)
+for i in $(seq 1 "$pages"); do
+    draw.io --export --format png --page-index "$i" --output "${f%.drawio}.page$i.png" "$f"
+done
+```
+
+出力した画像の枚数が、ページ数と同じことを確かめます。
+
 ### 特定ページのみエクスポート
 
 `--page-index`は1始まりです。
@@ -139,10 +157,10 @@ v27.0.2より前のバージョンは0始まりだったため、古いCLIでは
 
 ```bash
 # 1 ページ目（index 1）
-draw.io --export --format png --page-index 1 --output page1.png diagram.drawio
+draw.io --export --format png --page-index 1 --output diagram.page1.png diagram.drawio
 
 # 2 ページ目（index 2）
-draw.io --export --format png --page-index 2 --output page2.png diagram.drawio
+draw.io --export --format png --page-index 2 --output diagram.page2.png diagram.drawio
 ```
 
 ### 全ページをまとめて PDF に出力
@@ -164,6 +182,9 @@ draw.io --export --format png --scale 2.0 --output diagram@2x.png diagram.drawio
 ```
 
 ### 複数ファイルを一括エクスポート(シェル)
+
+1ページだけのファイルをまとめて出力する例です。
+複数ページのファイルは、「複数ページのファイルをPNG・SVGにエクスポート」の手順でページごとに出力します。
 
 ```bash
 find docs -name "*.drawio" | while read -r f; do

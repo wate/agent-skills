@@ -7,44 +7,37 @@
 ## -------------------------
 vars: {
   d2-config: {
-    layout-engine: elk
+    layout-engine: dagre
     theme: 0
   }
 }
 
 ## クラス定義
 ## -------------------------
+# 属性は「名前: 型」、操作は「名前(引数): 戻り値」の形で1行ずつ書く
+# +は公開、-は非公開、\#は保護
 User: {
   class: uml_class
-  label: "User"
-  fields: |
-    + id: int
-    + name: string
-    - email: string
-  methods: |
-    + login(password: string): bool
-    + logout(): void
+  +id: int
+  +name: string
+  -email: string
+  +login(password string): bool
+  +logout(): void
 }
 
 Profile: {
   class: uml_class
-  label: "Profile"
-  fields: |
-    + user_id: int
-    + bio: string
-  methods: |
-    + updateBio(bio: string): void
+  +user_id: int
+  +bio: string
+  +updateBio(bio string): void
 }
 
 Order: {
   class: uml_class
-  label: "Order"
-  fields: |
-    + id: int
-    + user_id: int
-    + total: decimal
-  methods: |
-    + calculateTotal(): decimal
+  +id: int
+  +user_id: int
+  +total: decimal
+  +calculateTotal(): decimal
 }
 
 ## 関係定義
@@ -58,8 +51,9 @@ classes: {
   uml_class: {
     shape: class
     style: {
-      fill: "#ffffff"
-      stroke: "#333333"
+      fill: "#333333" # 見出しの背景
+      stroke: "#ffffff" # 本体の背景
+      font-color: "#ffffff" # 見出しの文字
       font-size: 14
     }
   }

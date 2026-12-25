@@ -87,17 +87,18 @@ user_lane.end_node: {
 
 ## エッジ定義
 ## -------------------------
-user_lane.start_node -> user_lane.activity1: "開始"
-user_lane.activity1 -> user_lane.decision1: "処理完了"
+# 言葉は、分岐の条件と受け渡すものだけに付ける
+user_lane.start_node -> user_lane.activity1
+user_lane.activity1 -> user_lane.decision1
 user_lane.decision1 -> user_lane.fork1: "Yes"
 user_lane.decision1 -> user_lane.merge1: "No"
-user_lane.fork1 -> user_lane.user_activity: ""
-user_lane.fork1 -> staff_lane.staff_activity: ""
-user_lane.user_activity -> user_lane.join1: ""
-staff_lane.staff_activity -> user_lane.join1: ""
-user_lane.join1 -> user_lane.merge1: ""
-user_lane.merge1 -> user_lane.object1: "成果物作成"
-user_lane.object1 -> user_lane.end_node: "完了"
+user_lane.fork1 -> user_lane.user_activity
+user_lane.fork1 -> staff_lane.staff_activity
+user_lane.user_activity -> user_lane.join1
+staff_lane.staff_activity -> user_lane.join1
+user_lane.join1 -> user_lane.merge1
+user_lane.merge1 -> user_lane.object1
+user_lane.object1 -> user_lane.end_node
 
 ## スタイル定義
 ## -------------------------

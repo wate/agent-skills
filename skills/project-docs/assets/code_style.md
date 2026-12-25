@@ -37,18 +37,27 @@ PHPのコーディング規約は以下の通りです。
     - コメントは行長制限の対象外
     - templatesディレクトリ内のファイルは行長制限の対象外
 
-詳細は[phpcs.xml](../phpcs.xml)を参照してください。
+コマンド:
+
+- チェック: `composer cs-check`
+- 自動修正: `composer cs-fix`
+
+設定ファイル: [phpcs.xml](../phpcs.xml)
 
 静的解析ツールとして以下が設定されています:
 
 #### PHPStan
 
-- レベル: 8 (もっとも厳格)
+- レベル: 8
 - DocBlockの型情報を確実なものとして扱わない
 - 非ジェネリックオブジェクト型でのジェネリッククラスのチェックを無効化
 - 対象パス: `src/`
 
-詳細は[phpstan.neon](../phpstan.neon)を参照してください。
+コマンド:
+
+- チェック: `composer stan`
+
+設定ファイル: [phpstan.neon](../phpstan.neon)
 
 #### Psalm
 
@@ -56,7 +65,11 @@ PHPのコーディング規約は以下の通りです。
 - 対象ディレクトリ: `src/`
 - 除外ディレクトリ: `vendor/`
 
-詳細は[psalm.xml](../psalm.xml)を参照してください。
+コマンド:
+
+- チェック: `vendor/bin/psalm`
+
+設定ファイル: [psalm.xml](../psalm.xml)
 
 ### Markdown
 
@@ -79,7 +92,12 @@ Markdownの規約は以下の通りです。
 - コードブロック: 言語指定は任意
 - 見出しレベル: 1つずつ増やす(h1の次はh2、h2の次はh3のように)
 
-詳細は[.markdownlint.yml](../.markdownlint.yml)を参照してください。
+コマンド:
+
+- チェック: `yarn markdownlint {ファイル}`
+- 自動修正: `yarn markdownlint --fix {ファイル}`
+
+設定ファイル: [.markdownlint.yml](../.markdownlint.yml)
 
 ### テキスト文書
 
@@ -108,4 +126,9 @@ Markdownの規約は以下の通りです。
     - 固有名詞(names.yml)
     - タイプミス(typo.yml)
 
-詳細なルールは[.textlintrc.yml](../.textlintrc.yml)および[ドキュメントルール](../docs/rules/)ディレクトリ内の各設定ファイルを参照してください。
+コマンド:
+
+- チェック: `yarn textlint {ファイル}`
+- 自動修正: `yarn textlint --fix {ファイル}`
+
+設定ファイル: [.textlintrc.yml](../.textlintrc.yml)、[ドキュメントルール](../docs/rules/)

@@ -1,0 +1,213 @@
+<mxfile host="app.diagrams.net" modified="2026-12-26T00:00:00.000Z" agent="AI" etag="sample-workflow-subroutine">
+  <diagram id="main" name="備品の購入(全体の流れ)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="600" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- レーン(担当者) -->
+        <mxCell id="main-staff" value="社員" style="swimlane;horizontal=0;startSize=36;fontSize=15;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="1690" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="main-office" value="総務" style="swimlane;horizontal=0;startSize=36;fontSize=15;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="30" y="190" width="1690" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="main-boss" value="上長" style="swimlane;horizontal=0;startSize=36;fontSize=15;fontStyle=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="30" y="390" width="1690" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 社員の手順 -->
+        <mxCell id="main-start" value="備品が必要" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="main-staff">
+          <mxGeometry x="60" y="45" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="main-apply" value="購入を申請する" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="main-staff">
+          <mxGeometry x="218" y="45" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="main-receive" value="備品を受け取る" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="main-staff">
+          <mxGeometry x="1366" y="45" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="main-end" value="購入完了" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="main-staff">
+          <mxGeometry x="1534" y="41" width="124" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- 総務の手順。太枠の四角がサブルーチンで、中身は別のページに描く -->
+        <mxCell id="main-stock" value="在庫を確認する" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="main-office">
+          <mxGeometry x="382" y="70" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="main-has-stock" value="在庫あり?" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="main-office">
+          <mxGeometry x="546" y="58" width="132" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="main-vendor" value="業者を決める&#xa;(2ページ目)" style="shape=process;size=0.07;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="main-office">
+          <mxGeometry x="710" y="66" width="132" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="main-order" value="業者へ発注する" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="main-office">
+          <mxGeometry x="1038" y="70" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="main-inspect" value="届いた備品を&#xa;確かめる" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="main-office">
+          <mxGeometry x="1202" y="70" width="132" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 上長の手順 -->
+        <mxCell id="main-approve" value="購入を&#xa;承認する?" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="main-boss">
+          <mxGeometry x="874" y="33" width="132" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- 流れ -->
+        <mxCell id="main-arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="main-start" target="main-apply">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main-arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="main-apply" target="main-stock">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="478" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main-arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="main-stock" target="main-has-stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main-arrow4" value="あり" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="main-has-stock" target="main-receive">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="642" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main-arrow5" value="なし" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="main-has-stock" target="main-vendor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main-arrow6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="main-vendor" target="main-approve">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main-arrow7" value="承認" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="main-approve" target="main-order">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main-arrow8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="main-order" target="main-inspect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="main-arrow9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="main-inspect" target="main-receive">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1462" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="main-arrow10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="main-receive" target="main-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 前の手順へ戻る流れ -->
+        <mxCell id="main-arrow11" value="差し戻し" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=0;exitY=0.5;entryX=0.5;entryY=1;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="main-approve" target="main-vendor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="806" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vendor" name="業者を決める">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1690" pageHeight="570" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- レーン(このページに出番のある担当者だけを置く) -->
+        <mxCell id="vendor-staff" value="社員" style="swimlane;horizontal=0;startSize=36;fontSize=15;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="1630" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-office" value="総務" style="swimlane;horizontal=0;startSize=36;fontSize=15;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="30" y="170" width="1630" height="330" as="geometry" />
+        </mxCell>
+
+        <!-- 社員の手順 -->
+        <mxCell id="vendor-revise" value="備品の条件を&#xa;見直す" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="vendor-staff">
+          <mxGeometry x="1044" y="35" width="132" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 総務の手順。終了には、呼び出し元の判断につながる結果の名前を付ける -->
+        <mxCell id="vendor-start" value="開始" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="vendor-office">
+          <mxGeometry x="70" y="90" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-request" value="3社へ見積を&#xa;依頼する" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="vendor-office">
+          <mxGeometry x="260" y="90" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-collect" value="見積を受け取る" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="vendor-office">
+          <mxGeometry x="456" y="90" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-complete" value="3社分&#xa;そろった?" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="vendor-office">
+          <mxGeometry x="652" y="78" width="132" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-remind" value="業者へ催促する" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="vendor-office">
+          <mxGeometry x="652" y="220" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-compare" value="金額と納期を&#xa;比べる" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="vendor-office">
+          <mxGeometry x="848" y="90" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-budget" value="予算内の&#xa;業者あり?" style="rhombus;whiteSpace=wrap;html=1;fontSize=13;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="vendor-office">
+          <mxGeometry x="1044" y="78" width="132" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-choose" value="業者を1社選ぶ" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="vendor-office">
+          <mxGeometry x="1240" y="90" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-end" value="業者の決定" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="vendor-office">
+          <mxGeometry x="1440" y="86" width="124" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- 流れ -->
+        <mxCell id="vendor-arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vendor-start" target="vendor-request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vendor-request" target="vendor-collect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vendor-collect" target="vendor-complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-arrow4" value="はい" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vendor-complete" target="vendor-compare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-arrow5" value="いいえ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="vendor-complete" target="vendor-remind">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-arrow6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vendor-compare" target="vendor-budget">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-arrow7" value="あり" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vendor-budget" target="vendor-choose">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-arrow8" value="なし" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="vendor-budget" target="vendor-revise">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vendor-arrow9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vendor-choose" target="vendor-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 前の手順へ戻る流れ -->
+        <mxCell id="vendor-arrow10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=0;exitY=0.5;entryX=0.5;entryY=1;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="vendor-remind" target="vendor-collect">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="552" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vendor-arrow11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=12;exitX=0;exitY=0.5;entryX=0.5;entryY=0;strokeColor=#b85450;dashed=1;" edge="1" parent="1" source="vendor-revise" target="vendor-request">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="356" y="105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
